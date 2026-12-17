@@ -11,6 +11,8 @@ mkdir -p "$out"
 work=$(mktemp -d "$out/run.XXXXXXXX")
 ipa="$app-iOS-v1.0.0-unsigned.ipa"
 xcodebuild -version
+xcrun --sdk macosx clang++ -O2 -std=c++17 KinahLiveTranslate/PCM.cpp Tests/PCMTest.cpp -o "$work/pcm-test"
+"$work/pcm-test"
 xcrun --sdk iphoneos --show-sdk-version
 xcrun --sdk macosx swiftc -parse-as-library KinahLiveTranslate/StorageCheck.swift Tests/StorageSmoke.swift -o "$work/storage-test"
 "$work/storage-test"

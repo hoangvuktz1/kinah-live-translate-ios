@@ -4,6 +4,12 @@
 	classes = {};
 	objectVersion = 56;
 	objects = {
+		9AC3B5AD93CBC0305C62F78F = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		06979016116BFD6906864E24 = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = PCM.cpp; sourceTree = "<group>"; };
+		F6979016116BFD6906864E24 = {isa = PBXBuildFile; fileRef = 06979016116BFD6906864E24; };
+		259EFBE8F53FCCB6B5E4FC93 = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = Bridge.h; sourceTree = "<group>"; };
+		595CC5A5A593D3CDDC96559A = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Capture.swift; sourceTree = "<group>"; };
+		F95CC5A5A593D3CDDC96559A = {isa = PBXBuildFile; fileRef = 595CC5A5A593D3CDDC96559A; };
 		100000000000000000000001 = {
 			isa = PBXProject;
 			attributes = { LastSwiftUpdateCheck = 1640; LastUpgradeCheck = 1640; };
@@ -25,7 +31,7 @@
 		};
 		100000000000000000000003 = {
 			isa = PBXGroup;
-			children = (200000000000000000000001, 200000000000000000000002, 200000000000000000000003);
+			children = (200000000000000000000001, 9AC3B5AD93CBC0305C62F78F, 06979016116BFD6906864E24, 259EFBE8F53FCCB6B5E4FC93, 595CC5A5A593D3CDDC96559A, 200000000000000000000002, 200000000000000000000003);
 			path = KinahLiveTranslate;
 			sourceTree = "<group>";
 		};
@@ -57,7 +63,7 @@
 		300000000000000000000001 = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
-			files = (210000000000000000000001, 210000000000000000000002);
+			files = (210000000000000000000001, F6979016116BFD6906864E24, F95CC5A5A593D3CDDC96559A, 210000000000000000000002);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		300000000000000000000002 = {
