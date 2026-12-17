@@ -5,7 +5,7 @@ Bản đầu dùng để thử cài đặt và đọc ghi cục bộ trên iPhon
 ## Chạy thủ công
 
 1. Mở repository Public `hoangvuktz1/kinah-live-translate-ios`. Xác nhận có thư mục `ios/` và `.github/workflows/build-ios.yml` trên nhánh mặc định. Nếu nhập nguồn từ ZIP, giải nén trước và giữ đủ thư mục ẩn. Không đưa tệp của bản Android, khóa, hồ sơ ký hoặc bài giảng vào repo Public.
-2. Chọn **Actions → Kinah iOS unsigned → Run workflow → main → Run workflow**. Chỉ chạy một lần rồi mở đúng lượt đó. Không chạy nếu tài khoản đang yêu cầu thanh toán hoặc nếu cần chuyển sang runner trả phí.
+2. Chọn **Actions → Kinah iOS unsigned → Run workflow → main**, chọn image rồi bấm **Run workflow**. Chỉ chạy một lần rồi mở đúng lượt đó. Không chạy nếu tài khoản đang yêu cầu thanh toán hoặc nếu cần chuyển sang runner trả phí.
 3. Khi job **device** xanh, tải tệp `KinahLiveTranslate-iOS-v1.0.0-unsigned.ipa` và gói `kinah-ios-build-log` từ Artifacts trong vòng 3 ngày. IPA tải trực tiếp bằng upload-artifact v7. Nếu giao diện cung cấp ZIP bao ngoài, giải nén đúng một lần để lấy tệp .ipa. Không giải nén IPA trước khi ký.
 4. So khớp SHA-256 ở phần Summary hoặc tệp .sha256 bằng PowerShell trong thư mục vừa tải.
 
@@ -17,7 +17,7 @@ Nếu sai, không cài. Tải lại cùng lượt. Khi khớp, xem [cài trên i
 
 ## Chi tiết build
 
-Workflow chỉ có workflow_dispatch, job giới hạn repository Public, macos-15 Standard, 15 phút và quyền contents: read. Dùng Xcode 16.4 theo danh sách image chính thức. Hai action của GitHub dùng MIT, khóa theo commit của checkout v7.0.1 và upload-artifact v7.0.2. Không cài package ngoài Apple SDK ở Phase 1 nên không tạo cache dependency trống. Kiểm tra [chi phí Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) và [image macOS](https://github.com/actions/runner-images/blob/main/images/macos/macos-15-Readme.md) trước khi đổi runner. Lưu ngắn hạn để hạn chế dung lượng artifact.
+Workflow chỉ có workflow_dispatch, job giới hạn repository Public, runner Standard, 15 phút và quyền contents: read. Dùng Xcode 16.4 trên [macos-15](https://github.com/actions/runner-images/blob/main/images/macos/macos-15-arm64-Readme.md) hoặc Xcode 26.3 trên [macos-26](https://github.com/actions/runner-images/blob/main/images/macos/macos-26-arm64-Readme.md) khi cần đổi hàng chờ. Hai action của GitHub dùng MIT, khóa theo commit của checkout v7.0.1 và upload-artifact v7.0.2. Không cài package ngoài Apple SDK ở Phase 1 nên không tạo cache dependency trống. Kiểm tra [chi phí Actions](https://docs.github.com/en/billing/concepts/product-billing/github-actions) và [image macOS](https://github.com/actions/runner-images/blob/main/images/macos/macos-15-arm64-Readme.md) trước khi đổi runner. Lưu ngắn hạn để hạn chế dung lượng artifact.
 
 Dự án Xcode và scheme dùng chung được quản lý bằng Git. Chỉnh phiên bản và định danh ở ios/App.xcconfig bằng trình soạn thảo trên Windows. Khi thêm tệp vào target, cập nhật project.pbxproj. Script `bash ios/scripts/build.sh` chạy được trên máy macOS có Xcode, dùng swiftc để kiểm tra lưu trữ, resolve dependency và xcodebuild Release cho generic/platform=iOS với SDK iphoneos và ARCHS=arm64. Tắt ký ở lệnh build. Đóng gói Payload/KinahLiveTranslate.app, kiểm CRC, plist, quyền chạy, nền tảng Mach-O và tính SHA-256. Trên Windows ưu tiên Actions.
 
