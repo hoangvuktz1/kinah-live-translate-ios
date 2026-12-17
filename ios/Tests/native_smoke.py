@@ -19,6 +19,8 @@ assert engine, "Marian failed to load"
 translate = bind('mt_translate', c_char_p,c_void_p,c_char_p)
 traditional = bind('tw_text', c_char_p,c_void_p,c_char_p)
 assert '資料庫' in traditional(engine,'数据库'.encode()).decode()
+sense = bind("sense_open",c_void_p,c_char_p)(root)
+assert sense
 for multi, path in enumerate(sys.argv[3:5]):
     asr = online(root,assets,multi)
     assert asr
@@ -40,6 +42,10 @@ for multi, path in enumerate(sys.argv[3:5]):
     text, vi = traditional(engine,raw).decode(),translate(engine,raw).decode().strip()
     print('Multi-ZH' if multi else 'Eco',len(data),len(partials),voice,raw.decode(),text,vi,flush=True)
     assert vi
+    again = bind("sense_run",c_char_p,c_void_p,POINTER(c_float),c_int)(sense,audio,len(audio)).decode()
+    assert again.strip()
+    print("SenseVoice",again)
     if not multi: assert text=='工業工程' and 'công nghiệp' in vi.lower()
     bind('asr_close',None,c_void_p)(asr)
 bind('mt_close',None,c_void_p)(engine)
+bind('sense_close',None,c_void_p)(sense)

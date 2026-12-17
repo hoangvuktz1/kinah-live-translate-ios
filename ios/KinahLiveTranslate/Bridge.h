@@ -3,6 +3,9 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+void *sense_open(const char *root);
+const char *sense_run(void *,const float *,int n);
+void sense_close(void *);
 void *asr_open(const char *base, const char *assets, int multi);
 void asr_close(void *);
 const char *asr_step(void *, const float *, int n, int finish, int *boundary, int *voice);

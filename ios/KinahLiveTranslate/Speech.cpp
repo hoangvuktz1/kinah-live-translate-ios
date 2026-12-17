@@ -97,3 +97,39 @@ const char *asr_step(void *handle, const float *x,int n,int finish,int *boundary
         return s.text.c_str();
     } catch(...) {return nullptr;}
 }
+
+void *sense_open(const char *root) {
+    try {
+        std::string folder=std::string(root)+"/sense/";
+        auto model=folder+"model.int8.onnx", tokens=folder+"tokens.txt";
+        SherpaOnnxOfflineRecognizerConfig c{};
+        c.feat_config={16000,80};
+        c.model_config.sense_voice={model.c_str(),"auto",1};
+        c.model_config.tokens=tokens.c_str();
+        c.model_config.num_threads=1;
+        c.model_config.provider="cpu";
+        c.decoding_method="greedy_search";
+        return const_cast<SherpaOnnxOfflineRecognizer*>(SherpaOnnxCreateOfflineRecognizer(&c));
+    } catch(...) {return nullptr;}
+}
+void sense_close(void *s) {
+    if(s) SherpaOnnxDestroyOfflineRecognizer(static_cast<SherpaOnnxOfflineRecognizer*>(s));
+}
+const char *sense_run(void *s,const float *data,int n) {
+    if(!s || !data || n<1) return nullptr;
+    try {
+        auto asr=static_cast<SherpaOnnxOfflineRecognizer*>(s);
+        auto stream=SherpaOnnxCreateOfflineStream(asr);
+        if(!stream) return nullptr;
+        std::unique_ptr<const SherpaOnnxOfflineStream,decltype(&SherpaOnnxDestroyOfflineStream)>
+            owner(stream,SherpaOnnxDestroyOfflineStream);
+        SherpaOnnxAcceptWaveformOffline(stream,16000,data,n);
+        SherpaOnnxDecodeOfflineStream(asr,stream);
+        auto result=SherpaOnnxGetOfflineStreamResult(stream);
+        if(!result) return nullptr;
+        thread_local std::string text;
+        text=result->text?result->text:"";
+        SherpaOnnxDestroyOfflineRecognizerResult(result);
+        return text.c_str();
+    } catch(...) {return nullptr;}
+}
