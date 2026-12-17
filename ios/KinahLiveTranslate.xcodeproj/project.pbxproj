@@ -16,7 +16,7 @@
 		F8BE8ACD648AB85C9092B1DC = {isa = PBXBuildFile; fileRef = D8BE8ACD648AB85C9092B1DC; };
 		1CC326AC7BD7880DDEECA3A9 = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Models.swift; sourceTree = "<group>"; };
 		FCC326AC7BD7880DDEECA3A9 = {isa = PBXBuildFile; fileRef = 1CC326AC7BD7880DDEECA3A9; };
-		E89B30AA1DC30A6AD8C34610 = {isa = PBXFileReference; lastKnownFileType = folder; path = Resources; sourceTree = "<group>"; };
+		E89B30AA1DC30A6AD8C34610 = {isa = PBXFileReference; lastKnownFileType = folder; path = KinahData; sourceTree = "<group>"; };
 		F89B30AA1DC30A6AD8C34610 = {isa = PBXBuildFile; fileRef = E89B30AA1DC30A6AD8C34610; };
 		8E3FB53C5853FB32FA2B9AF6 = {isa = PBXFileReference; lastKnownFileType = sourcecode.cpp.cpp; path = Translation.cpp; sourceTree = "<group>"; };
 		FE3FB53C5853FB32FA2B9AF6 = {isa = PBXBuildFile; fileRef = 8E3FB53C5853FB32FA2B9AF6; };

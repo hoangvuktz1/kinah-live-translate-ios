@@ -1,6 +1,10 @@
 # Cài Kinah lên iPhone 16 Pro Max bằng Windows 10
 
-Dùng riêng trên thiết bị của chủ tài khoản. Bản 1.0.0 (2) có chức năng phiên dịch. Khi cập nhật hãy cài đè với đúng tài khoản và thiết lập ID của bản (1). Ký bằng tài khoản miễn phí có thời hạn ngắn. Không cần App Store.
+Dùng riêng trên thiết bị của chủ tài khoản. Bản 1.0.0 (3) có chức năng phiên dịch. Khi cập nhật hãy cài đè với đúng tài khoản và thiết lập ID của bản (1). Ký bằng tài khoản miễn phí có thời hạn ngắn. Không cần App Store.
+
+## Nếu gặp IXErrorDomain Code=13, Missing bundle ID
+
+Bấm Cancel và chọn lại tệp **Build 3**. Trong Advanced Options, để Sideloadly tự quản lý Bundle ID nếu trước đây dùng mặc định. Khi cài đè hãy giữ cùng Apple ID và cấu hình ID đã dùng ở bản cài thành công. Không cần xóa ứng dụng cũ. Khi thử bản mới, chọn đúng tệp vừa tải thay vì Retry hoặc tự làm mới bản lỗi. Nếu lỗi vẫn còn, lưu phần log quanh Code=13, che email, mã thiết bị và thông tin đăng nhập.
 
 ## Chuẩn bị và cài lần đầu
 
@@ -13,7 +17,7 @@ Dùng riêng trên thiết bị của chủ tài khoản. Bản 1.0.0 (2) có ch
 
 ## Thử phiên dịch trên iPhone 16 Pro Max
 
-1. Vào **Cài đặt → Kiểm tra lưu trữ**, xác nhận phiên bản 1.0.0 (2) và mã sau ký. Kiểm tra giao diện tiếng Việt và phồn thể.
+1. Vào **Cài đặt → Kiểm tra lưu trữ**, xác nhận phiên bản 1.0.0 (3) và mã sau ký. Kiểm tra giao diện tiếng Việt và phồn thể.
 2. Qua Wi-Fi vào **Mô hình**, tải gói Eco 267,4 MB. Sau khi xác minh, bật chế độ máy bay và tắt Wi-Fi. Không cần cài cả bốn mô hình ngay.
 3. Sau khi xin phép người nói, bấm **Bắt đầu** và cấp quyền micro. Thử một câu trước khi khóa màn hình, một câu trong lúc khóa và một câu sau khi mở lại. Bật Debug trong Cài đặt để kiểm tra bộ đếm mẫu và kết quả từng tầng.
 4. Thử tạm dừng và tiếp tục. Bấm **Dừng và lưu Word**. Xác nhận micro tắt và mở tệp bằng Word hoặc Pages từ **Bài giảng**. Kiểm tra các câu trong thời gian khóa, thứ tự, dấu tiếng Việt và chữ phồn thể. Thử Dừng khi tạm dừng và thử không có lời nói.

@@ -1,4 +1,4 @@
-# Quyền riêng tư · Kinah iOS 1.0.0 (2)
+# Quyền riêng tư · Kinah iOS 1.0.0 (3)
 
 Kinah dùng micro sau khi người dùng xác nhận đã xin phép giảng viên, bấm Bắt đầu hoặc Tiếp tục và được iOS cho phép. Phiên thu có thể tiếp tục ở nền và khi khóa màn hình. Tạm dừng hoặc Dừng để tắt micro. Khi có cuộc gọi hoặc thiết bị âm thanh thay đổi, hãy kiểm tra trạng thái và chủ động tiếp tục nếu phù hợp.
 

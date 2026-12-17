@@ -31,6 +31,8 @@ plutil -lint "$bundle/Info.plist"
 xcrun lipo "$bundle/$app" -verify_arch arm64
 mkdir "$work/Payload"
 ditto --norsrc "$bundle" "$work/Payload/$app.app"
+xcrun --sdk macosx swiftc Tests/BundleCheck.swift -o "$work/bundle-test"
+"$work/bundle-test" "$work/Payload/$app.app"
 (cd "$work" && /usr/bin/zip -q -r -y "$ipa" Payload)
 python3 scripts/verify_ipa.py "$work/$ipa"
 mv "$work/$ipa" "$out/$ipa"

@@ -30,7 +30,7 @@ enum Pack: String, CaseIterable, Identifiable {
     var size: Int64 { files.reduce(0) { $0 + $1.size } }
 }
 
-let resources = Bundle.main.bundleURL.appendingPathComponent("Resources")
+let resources = Bundle.main.bundleURL.appendingPathComponent("KinahData", isDirectory: true)
 let modelRoot = URL.applicationSupportDirectory.appendingPathComponent("Models")
 
 struct Artifact: Identifiable {

@@ -1,6 +1,6 @@
 # Build Kinah iOS 1.0.0 từ Windows
 
-Bản 1.0.0 (2) tích hợp micro, SQLite, Word và AI ngoại tuyến trên iOS 18 trở lên. Không cần máy Mac cá nhân, Apple Developer trả phí hay khóa ký trên GitHub.
+Bản 1.0.0 (3) tích hợp micro, SQLite, Word và AI ngoại tuyến trên iOS 18 trở lên. Không cần máy Mac cá nhân, Apple Developer trả phí hay khóa ký trên GitHub.
 
 ## Chạy thủ công
 

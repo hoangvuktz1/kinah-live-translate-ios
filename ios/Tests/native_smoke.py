@@ -6,7 +6,7 @@ import wave
 
 lib = CDLL(sys.argv[1])
 root = sys.argv[2].encode()
-assets = str(Path(__file__).resolve().parents[1] / 'KinahLiveTranslate/Resources').encode()
+assets = str(Path(__file__).resolve().parents[1] / 'KinahLiveTranslate/KinahData').encode()
 def bind(name, result, *args):
     f = getattr(lib,name)
     f.argtypes, f.restype = args,result
