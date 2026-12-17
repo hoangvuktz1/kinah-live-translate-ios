@@ -1,0 +1,46 @@
+name: Kinah iOS unsigned
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: kinah-ios-device
+  cancel-in-progress: false
+
+jobs:
+  device:
+    if: github.event.repository.visibility == 'public'
+    runs-on: macos-15
+    timeout-minutes: 15
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Test, build for iPhone and verify unsigned IPA
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p ios/build
+          bash ios/scripts/build.sh 2>&1 | tee ios/build/build.log
+          cat ios/build/*.sha256 >> "$GITHUB_STEP_SUMMARY"
+      - name: Upload IPA
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          path: ios/build/KinahLiveTranslate-iOS-v1.0.0-unsigned.ipa
+          archive: false
+          if-no-files-found: error
+          retention-days: 3
+      - name: Save logs and checksum
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kinah-ios-build-log
+          path: |
+            ios/build/build.log
+            ios/build/*.sha256
+          if-no-files-found: warn
+          retention-days: 3
