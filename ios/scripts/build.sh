@@ -18,6 +18,7 @@ xcrun --sdk macosx swiftc -parse-as-library KinahLiveTranslate/StorageCheck.swif
 "$work/storage-test"
 xcrun --sdk macosx swiftc -parse-as-library KinahLiveTranslate/Journal.swift KinahLiveTranslate/Word.swift Tests/JournalTest.swift -o "$work/journal-test"
 python3 Tests/word_check.py "$("$work/journal-test" "$work/check")"
+bash scripts/native.sh
 project=(-project "$app.xcodeproj" -scheme "$app" -configuration Release -derivedDataPath "$work/DerivedData")
 xcodebuild "${project[@]}" -resolvePackageDependencies
 xcodebuild "${project[@]}" -sdk iphoneos -destination 'generic/platform=iOS' \

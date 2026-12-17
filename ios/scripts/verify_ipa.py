@@ -1,5 +1,6 @@
 """Check the device bundle and executable directly, including ARM64 simulator builds."""
 import plistlib
+import hashlib
 import stat
 import struct
 import sys
@@ -43,7 +44,11 @@ def verify(path):
             require(filename == "Payload/" or filename.startswith(ROOT), "Unexpected bundle path")
             require(".." not in parts and not stat.S_ISLNK(item.external_attr >> 16), "Unsafe path")
             require("_CodeSignature" not in parts and not filename.endswith(".mobileprovision"), "Signed bundle")
-            require(not filename.lower().endswith((".gguf", ".onnx", ".p12", ".key", ".pem")), "Unexpected resource")
+            if filename == ROOT + "Resources/silero.onnx":
+                require(hashlib.sha256(ipa.read(filename)).hexdigest() ==
+                        "2623a2953f6ff3d2c1e61740c6cdb7168133479b267dfef114a4a3cc5bdd788f", "VAD checksum")
+            else:
+                require(not filename.lower().endswith((".gguf", ".onnx", ".p12", ".key", ".pem")), "Unexpected resource")
         require(ipa.testzip() is None, "CRC failure")
         info = plistlib.loads(ipa.read(ROOT + "Info.plist"))
         expected = {
@@ -60,6 +65,10 @@ def verify(path):
             require(info.get(key) == value, f"Unexpected {key} = {info.get(key)}")
         require(ipa.getinfo(ROOT + APP).external_attr >> 16 & 0o111, "Missing execute permission")
         require(ROOT + "Assets.car" in names, "Missing asset catalog")
+        require(info.get("UIBackgroundModes") == ["audio"] and info.get("NSMicrophoneUsageDescription"), "Missing audio configuration")
+        require(info.get("UIFileSharingEnabled") and info.get("LSSupportsOpeningDocumentsInPlace"), "Missing Files support")
+        for resource in ("silero.onnx", "marian.bin", "models.tsv", "zhong.tsv", "sense.tsv", "hy.tsv", "opencc/STCharacters.txt"):
+            require(ROOT + "Resources/" + resource in names, "Missing " + resource)
         verify_macho(ipa.read(ROOT + APP))
         print(f"{path.name} OK · arm64 iPhoneOS · {len(names)} entries · CRC OK")
 

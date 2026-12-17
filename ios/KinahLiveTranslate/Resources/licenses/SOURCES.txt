@@ -1,0 +1,11 @@
+Kinah Live Translate iOS
+Sherpa-ONNX 1.12.14 (Apache-2.0) https://github.com/k2-fsa/sherpa-onnx/releases/tag/v1.12.14
+Microsoft ONNX Runtime 1.17.1 (MIT), see ort.license and ort.notices.
+Silero VAD (MIT), Silero Team, https://github.com/snakers4/silero-vad/tree/6478567951ae5c9979ad7b234185b5515f4be7a1
+Original conversion dictionaries, OpenCC 1.1.9 (Apache-2.0), Carbo Kuo and contributors.
+https://github.com/BYVoid/OpenCC/tree/ver.1.1.9
+marian.bin repacks source.spm scores and vocab.json from https://huggingface.co/Helsinki-NLP/opus-mt-zh-vi (Apache-2.0).
+Downloaded separately by the user using revision-locked URLs and SHA-256 in the TSV manifests.
+Zipformer 14M and Multi-ZH (Apache-2.0). Marian ONNX from R4kSo1997, conversion terms not independently specified.
+SenseVoiceSmall by iic, Alibaba, FunAudioLLM, exported by Sherpa (FunASR Model Open Source License 1.1).
+Tencent Hy-MT3-1.8B-GGUF (Apache-2.0). llama.cpp (MIT).
