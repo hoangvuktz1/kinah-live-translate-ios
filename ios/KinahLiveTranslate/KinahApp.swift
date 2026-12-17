@@ -14,7 +14,7 @@ private struct InstallationView: View {
     @State private var running = true
     @State private var failed = false
     @State private var testedNow = false
-    private let storage = StorageCheck()
+    private let storage = StorageCheck(directory: URL.applicationSupportDirectory)
 
     private func label(_ vi: String, _ zh: String) -> String {
         traditional ? zh : vi

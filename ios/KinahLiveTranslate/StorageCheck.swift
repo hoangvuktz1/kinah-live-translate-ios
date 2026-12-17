@@ -4,7 +4,7 @@ import Foundation
 actor StorageCheck {
     private let file: URL
 
-    init(directory: URL = URL.applicationSupportDirectory) {
+    init(directory: URL) {
         file = directory.appending(path: "installation-check.json")
     }
 
