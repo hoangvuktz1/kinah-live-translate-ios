@@ -20,7 +20,7 @@ xcodebuild "${project[@]}" -sdk iphoneos -destination 'generic/platform=iOS' \
   ARCHS=arm64 ONLY_ACTIVE_ARCH=NO CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
 bundle="$work/DerivedData/Build/Products/Release-iphoneos/$app.app"
 plutil -lint "$bundle/Info.plist"
-xcrun lipo -verify_arch arm64 "$bundle/$app"
+xcrun lipo "$bundle/$app" -verify_arch arm64
 mkdir "$work/Payload"
 ditto --norsrc "$bundle" "$work/Payload/$app.app"
 (cd "$work" && /usr/bin/zip -q -r -y "$ipa" Payload)
