@@ -42,7 +42,7 @@ void pcm_write(void *r,const float *x,int n,int64_t pos) {
     if(!x || n<=0 || (pos>=0 && a.expected>=0 && a.expected!=pos)) {a.error=1;return;}
     auto h=a.head.load();
     if(h+n-a.floor.load()>int64_t(a.data.size())) {a.error=2;return;}
-    const int at=h%a.data.size(), first=std::min(n,int(a.data.size())-at);
+    const int at=int(h%a.data.size()), first=std::min(n,int(a.data.size())-at);
     std::copy_n(x,first,a.data.data()+at);
     std::copy_n(x+first,n-first,a.data.data());
     a.expected=pos<0?-1:pos+n;

@@ -22,13 +22,27 @@ jobs:
   device:
     if: github.event.repository.visibility == 'public'
     runs-on: ${{ inputs.image == 'macos-26' && 'macos-26' || inputs.image == 'macos-15' && 'macos-15' || 'macos-15-intel' }}
-    timeout-minutes: 15
+    timeout-minutes: 45
     env:
       DEVELOPER_DIR: ${{ inputs.image == 'macos-26' && '/Applications/Xcode_26.3.app/Contents/Developer' || '/Applications/Xcode_16.4.app/Contents/Developer' }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+      - name: Restore device libraries
+        id: native-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ios/build/llama
+          key: kinah-arm64-${{ inputs.image }}-${{ hashFiles('ios/scripts/llama.sh') }}
+      - name: Build CPU and Metal libraries for iPhone
+        run: bash ios/scripts/llama.sh
+      - name: Cache only compiled runtime and public headers
+        if: steps.native-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ios/build/llama
+          key: kinah-arm64-${{ inputs.image }}-${{ hashFiles('ios/scripts/llama.sh') }}
       - name: Test, build for iPhone and verify unsigned IPA
         shell: bash
         run: |

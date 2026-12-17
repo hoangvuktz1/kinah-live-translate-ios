@@ -3,6 +3,13 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+void *hy_open(const char *path,int metal);
+void hy_close(void *);
+void hy_cancel(void *);
+void hy_ready(void *);
+int hy_gpu(void *);
+int hy_tokens(void *);
+const char *hy_run(void *,const char *input,int limit);
 void *sense_open(const char *root);
 const char *sense_run(void *,const float *,int n);
 void sense_close(void *);

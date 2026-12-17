@@ -18,6 +18,7 @@ xcrun --sdk macosx swiftc -parse-as-library KinahLiveTranslate/StorageCheck.swif
 "$work/storage-test"
 xcrun --sdk macosx swiftc -parse-as-library KinahLiveTranslate/Journal.swift KinahLiveTranslate/Word.swift Tests/JournalTest.swift -o "$work/journal-test"
 python3 Tests/word_check.py "$("$work/journal-test" "$work/check")"
+bash scripts/llama.sh
 bash scripts/native.sh
 xcrun --sdk macosx swiftc -parse-as-library KinahLiveTranslate/Correction.swift Tests/CorrectionTest.swift -o "$work/quality"
 "$work/quality"

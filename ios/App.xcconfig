@@ -20,5 +20,5 @@ CLANG_CXX_LANGUAGE_STANDARD = c++17
 NATIVE_ROOT = $(SRCROOT)/build/native
 SHERPA_IOS = $(NATIVE_ROOT)/build-ios-no-tts/sherpa-onnx.xcframework
 ORT_IOS = $(NATIVE_ROOT)/build-ios-no-tts/ios-onnxruntime/1.17.1/onnxruntime.xcframework
-HEADER_SEARCH_PATHS = $(inherited) "$(SHERPA_IOS)/Headers" "$(ORT_IOS)/Headers"
-OTHER_LDFLAGS = $(inherited) "$(SHERPA_IOS)/ios-arm64/sherpa-onnx.a" "$(ORT_IOS)/ios-arm64/onnxruntime.a" -lc++ -lsqlite3 -framework Accelerate -framework CoreML -framework Foundation
+HEADER_SEARCH_PATHS = $(inherited) "$(SHERPA_IOS)/Headers" "$(ORT_IOS)/Headers" "$(SRCROOT)/build/llama/include"
+OTHER_LDFLAGS = $(inherited) "$(SHERPA_IOS)/ios-arm64/sherpa-onnx.a" "$(ORT_IOS)/ios-arm64/onnxruntime.a" -lsqlite3 -framework Accelerate -framework CoreML -framework Foundation "$(SRCROOT)/build/llama/libkinah.a" -framework Metal -framework MetalKit
