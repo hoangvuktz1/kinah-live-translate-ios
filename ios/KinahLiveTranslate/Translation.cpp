@@ -128,7 +128,7 @@ struct Marian {
     Network encoder,decoder,past;
     Vocab vocab;
     array<TaiwanPass,3> passes;
-    string tw,output;
+    string output;
     Marian(const string &root,const string &assets):vocab(assets+"/marian.bin") {
         string dir=assets+"/opencc/";
         for(auto name:{"STCharacters","STPhrases"}) passes[0].read(dir+name+".txt");
@@ -189,8 +189,9 @@ const char *mt_translate(void *m,const char *src) {
 const char *tw_text(void *m,const char *src) {
     try {
         auto &v=*static_cast<Marian*>(m);
-        v.tw=src;
-        for(auto &stage:v.passes) v.tw=stage.apply(v.tw);
-        return v.tw.c_str();
+        thread_local std::string converted;
+        converted=src;
+        for(const auto &stage:v.passes) converted=stage.apply(converted);
+        return converted.c_str();
     } catch(...) {return nullptr;}
 }

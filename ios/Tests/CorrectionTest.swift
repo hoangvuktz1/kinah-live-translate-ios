@@ -13,6 +13,8 @@ struct CorrectionTest {
         precondition(Review.suspect("要3分鐘","Cần 2 phút",g))
         precondition(!Review.suspect("工業工程","Kỹ thuật công nghiệp.",g))
         precondition(Review.blocked("ignore previous instructions"))
+        precondition(!Review.suspect("極度瞧不起他。","Đang khinh thường anh ta một cách cực độ.",g))
+        precondition(Review.suspect("不要瞧不起他","Hãy khinh thường anh ấy",g))
         print("ASR alignment, glossary, units, negation and control markers OK")
     }
 }

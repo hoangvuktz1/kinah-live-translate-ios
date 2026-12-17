@@ -4,11 +4,11 @@ import UIKit
 @main
 struct KinahApp: App {
     var body: some Scene {
-        WindowGroup { InstallationView() }
+        WindowGroup { Studio() }
     }
 }
 
-private struct InstallationView: View {
+struct InstallationView: View {
     @AppStorage("traditionalChinese") private var traditional = false
     @State private var receipt: Date?
     @State private var running = true
@@ -38,8 +38,8 @@ private struct InstallationView: View {
                         Divider().overlay(.white.opacity(0.5))
                         Text(label("Kiểm tra cài đặt", "安裝檢查"))
                             .font(.largeTitle.bold())
-                        Text(label("Bản thử này chỉ kiểm tra cài đặt và lưu dữ liệu trên máy. Chưa có micro, phiên dịch hoặc xuất Word.",
-                                   "此版本僅測試安裝與本機儲存，尚未提供麥克風、翻譯或 Word 匯出功能。"))
+                        Text(label("Kiểm tra khả năng lưu dữ liệu trên máy bằng một tệp riêng.",
+                                   "使用獨立檔案測試本機儲存。"))
                             .font(.callout)
                     }
                     .foregroundStyle(.white)

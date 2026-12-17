@@ -74,7 +74,11 @@ enum Review {
            vi.count > 12 * zh.count + 24 || vi.count * 2 < zh.count || blocked(vi) { return true }
         let digits = #"[0-9]+(?:[.,:/][0-9]+)*"#
         if matches(digits,zh) != matches(digits,vi) { return true }
-        let negative = !matches("不|没|沒|無|无|未|別|别|禁止|勿",zh).isEmpty
+        // In 瞧不起 the embedded 不 is lexical. Keep any other negation,
+        // for example the outer 不 in 不應該瞧不起別人.
+        let idiom = !matches("khinh thường|coi thường|xem thường",vi.lowercased()).isEmpty
+        let polarity = idiom ? zh.replacingOccurrences(of:"瞧不起",with:"") : zh
+        let negative = !matches("不|没|沒|無|无|未|別|别|禁止|勿",polarity).isEmpty
         if negative != !matches(#"(?i)\b(không|chưa|đừng|chẳng|cấm)\b"#,vi).isEmpty { return true }
         if !matches(#"(?i)(.{6,}?)\s*\1\s*\1"#, vi).isEmpty { return true }
         var plain = vi
