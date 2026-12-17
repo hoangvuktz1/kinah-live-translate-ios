@@ -5,8 +5,9 @@ on:
       image:
         description: Standard macOS runner and Xcode
         type: choice
-        default: macos-15
+        default: macos-15-intel
         options:
+          - macos-15-intel
           - macos-15
           - macos-26
 
@@ -14,13 +15,13 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ inputs.image == 'macos-26' && 'kinah-ios-device-26' || 'kinah-ios-device' }}
+  group: kinah-ios-device-${{ inputs.image }}
   cancel-in-progress: false
 
 jobs:
   device:
     if: github.event.repository.visibility == 'public'
-    runs-on: ${{ inputs.image == 'macos-26' && 'macos-26' || 'macos-15' }}
+    runs-on: ${{ inputs.image == 'macos-26' && 'macos-26' || inputs.image == 'macos-15' && 'macos-15' || 'macos-15-intel' }}
     timeout-minutes: 15
     env:
       DEVELOPER_DIR: ${{ inputs.image == 'macos-26' && '/Applications/Xcode_26.3.app/Contents/Developer' || '/Applications/Xcode_16.4.app/Contents/Developer' }}
