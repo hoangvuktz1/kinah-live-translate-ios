@@ -1,7 +1,11 @@
-# Quyền riêng tư của Kinah iOS 1.0.0
+# Quyền riêng tư · Kinah iOS 1.0.0 (2)
 
-Bản thử cài đặt chỉ lưu lựa chọn ngôn ngữ và khi bạn chọn kiểm tra đọc ghi, lưu thời điểm cùng hai cụm chữ cố định trong vùng riêng của ứng dụng. Lần kiểm tra sau ghi đè biên nhận trước bằng thao tác nguyên tử. Có thể xóa dữ liệu thử bằng cách xóa ứng dụng. Cơ chế sao lưu của iPhone còn phụ thuộc cài đặt của thiết bị.
+Kinah dùng micro sau khi người dùng xác nhận đã xin phép giảng viên, bấm Bắt đầu hoặc Tiếp tục và được iOS cho phép. Phiên thu có thể tiếp tục ở nền và khi khóa màn hình. Tạm dừng hoặc Dừng để tắt micro. Khi có cuộc gọi hoặc thiết bị âm thanh thay đổi, hãy kiểm tra trạng thái và chủ động tiếp tục nếu phù hợp.
 
-Ứng dụng hiện không yêu cầu tài khoản, micro hay quyền truy cập tài liệu, không thu âm, gửi yêu cầu mạng, chạy quảng cáo hoặc theo dõi người dùng. Việc tải bản build từ GitHub, xác minh hồ sơ Apple và ký bằng Sideloadly diễn ra bên ngoài Kinah theo chính sách từng nhà cung cấp.
+Không lưu tệp âm thanh. Mẫu âm thanh được giữ tạm trong RAM để nhận diện và hiệu chỉnh. Khi ứng dụng bị đóng, phần âm thanh chưa xử lý không thể khôi phục. Dữ liệu có thể lưu gồm lựa chọn giao diện, tên môn, giảng viên, từ điển cá nhân, biên nhận kiểm tra lưu trữ, thời gian, văn bản gốc, bản dịch, các phiên bản hiệu chỉnh và tài liệu Word.
 
-Trước khi đưa tính năng thu âm vào sử dụng, phải cập nhật chính sách và nhắc người dùng xin phép giảng viên. Thiết kế mặc định cho các mốc sau chỉ giữ âm thanh trong RAM, ghi văn bản tại máy và chỉ lưu âm thanh khi người dùng đồng ý. Bản Word người dùng chủ động chia sẻ có thể rời vùng riêng của ứng dụng.
+SQLite nằm trong Application Support. Hệ thống bảo vệ dữ liệu cho phép ghi sau lần mở khóa đầu tiên kể từ khi khởi động máy, kể cả lúc khóa lại. Tệp trong Documents/Lectures có thể truy cập qua Tệp và chia sẻ tệp với máy tính đã tin cậy. Hãy cân nhắc trước khi dùng với nội dung nhạy cảm. Sao lưu hệ thống phụ thuộc thiết lập của người dùng. Mô hình tải lại được loại khỏi sao lưu. Bản Word đã chia sẻ ra ngoài không bị xóa khi xóa bài trong Kinah.
+
+Ứng dụng chỉ cần mạng để tải các gói người dùng chọn từ Hugging Face và máy chủ phân phối của họ. Nhà cung cấp có thể nhận thông tin mạng như địa chỉ IP và tên tệp yêu cầu. Kinah không gửi âm thanh hoặc bài giảng để phiên dịch, không yêu cầu tài khoản ứng dụng, không có quảng cáo hoặc theo dõi. Apple, GitHub và công cụ ký có chính sách độc lập.
+
+Vuốt bài giảng trong thư viện và xác nhận để xóa văn bản và Word tương ứng trong ứng dụng. Xóa gói AI từ Mô hình. Để xóa toàn bộ dữ liệu nội bộ, gỡ ứng dụng bằng Xóa ứng dụng thay vì chỉ gỡ bỏ tạm thời. Quản lý riêng các bản sao trong Tệp, sao lưu và các nơi đã chia sẻ.

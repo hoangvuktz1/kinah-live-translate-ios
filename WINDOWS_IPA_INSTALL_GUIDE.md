@@ -1,6 +1,6 @@
 # Cài Kinah lên iPhone 16 Pro Max bằng Windows 10
 
-Dùng riêng trên thiết bị của chủ tài khoản. Bản 1.0.0 Phase 1 thử cài và đọc ghi ngoại tuyến. Chưa tải mô hình hay thực hiện phiên dịch. Ký bằng tài khoản miễn phí có thời hạn ngắn. Không cần App Store.
+Dùng riêng trên thiết bị của chủ tài khoản. Bản 1.0.0 (2) có chức năng phiên dịch. Khi cập nhật hãy cài đè với đúng tài khoản và thiết lập ID của bản (1). Ký bằng tài khoản miễn phí có thời hạn ngắn. Không cần App Store.
 
 ## Chuẩn bị và cài lần đầu
 
@@ -11,12 +11,15 @@ Dùng riêng trên thiết bị của chủ tài khoản. Bản 1.0.0 Phase 1 th
 5. Giữ nguyên tài khoản và cách đặt Bundle ID khi ký lại. ID nguồn là `com.kinah.livetranslate`. Công cụ có thể thêm hậu tố để cấp hồ sơ. Mở Kinah và ghi lại ID thực tế sau ký để so sánh trong lần cập nhật sau.
 6. Nếu iOS yêu cầu, vào **Cài đặt → Cài đặt chung → VPN & Quản lý thiết bị**, xác nhận đúng hồ sơ nhà phát triển của bạn và tin cậy. Nếu được yêu cầu bật **Cài đặt → Quyền riêng tư & Bảo mật → Chế độ nhà phát triển**, đọc cảnh báo bảo mật, khởi động lại và xác nhận. Thực hiện xác minh hồ sơ lần đầu khi có Internet. Xem [hướng dẫn Apple](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device).
 
-## Xác nhận Phase 2
+## Thử phiên dịch trên iPhone 16 Pro Max
 
-- Mở Kinah. Kiểm tra phiên bản 1.0.0, tên ứng dụng và ID sau ký. Chuyển giữa **Tiếng Việt** và **繁體中文**. Đổi giao diện sáng/tối và cỡ chữ nếu cần.
-- Bật chế độ máy bay, tắt Wi-Fi và chọn **Kiểm tra đọc và ghi**. Ghi lại giờ hiển thị. Đóng hẳn ứng dụng rồi mở lại. Giờ lần kiểm tra trước phải còn nguyên và ứng dụng phải đọc lại dữ liệu. Thử quay ngang, khóa rồi mở màn hình. Bản này chưa xin quyền micro.
-- Báo kết quả cài, phiên bản iOS, kết quả mở lại và lỗi nếu có. Che Apple ID, số sê-ri, UDID và mã xác minh trên ảnh. Chỉ sau khi xác nhận cài mới chuyển sang Phase 3.
-- Khi có Phase 5, tải gói đã xác minh trên Wi-Fi rồi thử nhận diện và dịch với chế độ máy bay. Khả năng ký và xác minh hồ sơ của Apple vẫn có thể cần mạng.
+1. Vào **Cài đặt → Kiểm tra lưu trữ**, xác nhận phiên bản 1.0.0 (2) và mã sau ký. Kiểm tra giao diện tiếng Việt và phồn thể.
+2. Qua Wi-Fi vào **Mô hình**, tải gói Eco 267,4 MB. Sau khi xác minh, bật chế độ máy bay và tắt Wi-Fi. Không cần cài cả bốn mô hình ngay.
+3. Sau khi xin phép người nói, bấm **Bắt đầu** và cấp quyền micro. Thử một câu trước khi khóa màn hình, một câu trong lúc khóa và một câu sau khi mở lại. Bật Debug trong Cài đặt để kiểm tra bộ đếm mẫu và kết quả từng tầng.
+4. Thử tạm dừng và tiếp tục. Bấm **Dừng và lưu Word**. Xác nhận micro tắt và mở tệp bằng Word hoặc Pages từ **Bài giảng**. Kiểm tra các câu trong thời gian khóa, thứ tự, dấu tiếng Việt và chữ phồn thể. Thử Dừng khi tạm dừng và thử không có lời nói.
+5. Khi Eco chạy được, tải thêm Multi-ZH, SenseVoice và Hy-MT3. Tổng trọng số tải khoảng 1,93 GB chưa kể vùng tạm. Dùng Accuracy ở CPU trước. Chỉ bật thử Metal khi có thể theo dõi nhiệt, độ trễ và độ ổn định. Khi khóa, Hy tạm hoãn. Dịch nhanh dùng CPU.
+6. Thử ngắt cuộc gọi hoặc tháo micro ngoài. Kiểm tra ứng dụng tạm dừng và ghi cảnh báo. Thử khôi phục phiên bị đóng bằng bài thử không quan trọng đã có ít nhất một đoạn chốt. Không có audio để khôi phục phần chưa ghi.
+7. Nếu gặp lỗi, ghi lại phiên bản iOS, chế độ, gói đã tải, thời điểm thao tác và lỗi. Che thông tin cá nhân, Apple ID và nội dung riêng tư.
 
 ## Ký lại và lỗi thường gặp
 

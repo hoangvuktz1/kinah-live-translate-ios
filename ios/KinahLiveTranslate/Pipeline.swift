@@ -20,6 +20,7 @@ enum PipelineError: Error { case recognizer, translator }
 /// separate bounded lanes. A final job owns a slot until its last revision.
 final class Pipeline: @unchecked Sendable {
     private let options: RuntimeOptions
+    var profile: Profile { options.profile }
     private let asr, mt: UnsafeMutableRawPointer
     private var sense: UnsafeMutableRawPointer?
     private var hy: UnsafeMutableRawPointer?

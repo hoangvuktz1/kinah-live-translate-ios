@@ -15,7 +15,7 @@ enum Pack: String, CaseIterable, Identifiable {
     }
     var license: String {
         switch self {
-        case .models: return "Apache 2.0 · OPUS-MT ONNX – R4kSo1997"
+        case .models: return "Zipformer & OPUS-MT · Apache 2.0 · R4kSo1997 ONNX"
         case .sense: return "FunASR Model 1.1"
         default: return "Apache 2.0"
         }

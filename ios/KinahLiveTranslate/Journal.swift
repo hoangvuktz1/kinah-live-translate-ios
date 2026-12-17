@@ -22,7 +22,7 @@ struct Caption: Identifiable, Codable, Equatable {
         if raw.isEmpty { return "[Không nghe rõ]" }
         if review { return "[Bản dịch chưa chắc chắn]" }
         if pending { return "[Chưa hiệu chỉnh]" }
-        return stage == 3 ? "Đã hiệu chỉnh" : ""
+        return stage >= 3 ? "Đã đối chiếu" : ""
     }
 }
 

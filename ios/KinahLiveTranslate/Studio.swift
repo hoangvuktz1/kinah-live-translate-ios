@@ -13,6 +13,7 @@ struct Studio: View {
     @AppStorage("subject") private var subject = ""
     @AppStorage("teacher") private var teacher = ""
     @AppStorage("terms") private var terms = ""
+    @AppStorage("courseGlossaries") private var courses = Data()
     @State private var tab = 0
     @State private var consent = false
     @State private var clear: Pack?
@@ -237,11 +238,33 @@ struct Studio: View {
         }
     }
 
+    private var courseData: [String:[String]] {
+        (try? JSONDecoder().decode([String:[String]].self,from:courses)) ?? [:]
+    }
+    private func switchCourse(_ value: String) {
+        guard value != subject else { return }
+        var saved = courseData
+        if !terms.isEmpty || !teacher.isEmpty { saved[subject] = [teacher,terms] }
+        else { saved.removeValue(forKey:subject) }
+        guard let data = try? JSONEncoder().encode(saved) else { return }
+        courses = data
+        subject = value
+        let next = saved[value] ?? []
+        teacher = next.first ?? ""
+        terms = next.count > 1 ? next[1] : ""
+    }
+
     private var dictionary: some View {
         NavigationStack {
             Form {
                 Section(t("Bài giảng tiếp theo","下堂課")) {
-                    TextField(t("Tên môn","課程名稱"),text:$subject)
+                    TextField(t("Tên môn","課程名稱"),text:Binding(get:{subject},set:switchCourse))
+                    let saved = courseData.keys.filter { !$0.isEmpty && $0 != subject }.sorted()
+                    if !saved.isEmpty {
+                        Menu(t("Chọn môn đã lưu","選取已存課程")) {
+                            ForEach(saved,id:\.self) { name in Button(name) { switchCourse(name) } }
+                        }
+                    }
                     TextField(t("Giảng viên","教師"),text:$teacher)
                 }
                 Section(t("Thuật ngữ bổ sung","新增術語")) {
@@ -262,6 +285,9 @@ struct Studio: View {
             List {
                 Section {
                     if models.checking { ProgressView(t("Kiểm tra mô hình","驗證中")) }
+                    if let available = try? URL.documentsDirectory.resourceValues(forKeys:[.volumeAvailableCapacityKey]).volumeAvailableCapacity {
+                        LabeledContent(t("Dung lượng trống","可用空間"),value:size(Int64(available)))
+                    }
                     if !models.error.isEmpty { Text(models.error).foregroundStyle(.red) }
                     Text(t("Tải gói Eco trước. Giữ Kinah mở khi tải. Có thể tạm dừng và tải tiếp.",
                            "請先下載 Eco。下載時保持開啟，可暫停及續傳。"))
@@ -272,6 +298,9 @@ struct Studio: View {
                     Section {
                         Text(pack.title).font(.headline)
                         Text(size(pack.size)+" · "+pack.license).font(.caption)
+                        if pack == .models {
+                            Text(t("Bản chuyển ONNX cộng đồng chưa nêu giấy phép riêng.", "社群轉換的 ONNX 尚未標明獨立授權。")).font(.caption2)
+                        }
                         if models.working == pack {
                             ProgressView(value:Double(models.bytes),total:Double(max(1,pack.size)))
                             Text(size(models.bytes)+" / "+size(pack.size)).font(.caption.monospacedDigit())

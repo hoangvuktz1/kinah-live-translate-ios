@@ -16,8 +16,9 @@ private final class Disk: @unchecked Sendable {
     private var db: Journal?
     private var outstanding = [String:Caption]()
     private var latest = [String:Lecture]()
-    func submit(_ action: @escaping (Journal) throws -> Void, fail: @escaping (Error) -> Void) {
+    func submit(_ action: @escaping (Journal) throws -> Void, finished: (() -> Void)? = nil, fail: @escaping (Error) -> Void) {
         queue.async { [self] in
+            defer { finished?() }
             do {
                 if db == nil { db = try Journal(root:.applicationSupportDirectory, documents:.documentsDirectory) }
                 if let db { try action(db) }
@@ -28,7 +29,6 @@ private final class Disk: @unchecked Sendable {
     func append(_ line: Caption, to lecture: Lecture, fail: @escaping (Error)->Void) {
         capacity.wait()
         submit({ [self] journal in
-            defer { capacity.signal() }
             let key = lecture.id + "/\(line.id)"
             do {
                 try journal.save(lecture,line)
@@ -37,7 +37,7 @@ private final class Disk: @unchecked Sendable {
                 outstanding[key] = line
                 throw error
             }
-        },fail:fail)
+        },finished:{ [capacity] in capacity.signal() },fail:fail)
     }
 
     func snapshot(_ item: Lecture, final: Bool, done: @escaping (Lecture,URL?)->Void,
@@ -169,7 +169,7 @@ final class Recorder: ObservableObject {
                 try mic.start()
                 capture = mic
                 recordingRoute = AVAudioSession.sharedInstance().currentRoute.inputs.first?.portName ?? "Micro"
-                backend = config.profile.rawValue + " · MarianMT"
+                backend = pipe.profile.rawValue + " · MarianMT"
                 state = .listening
             } catch {
                 pipeline = nil
@@ -199,7 +199,9 @@ final class Recorder: ObservableObject {
             let old = rows[i]
             if (line.revision,line.stage) < (old.revision,old.stage) { return }
             var value = line
-            if line.stage == 0 && line.vietnamese.isEmpty { value.vietnamese = old.vietnamese }
+            if line.stage == 0 && line.vietnamese.isEmpty && line.raw.hasPrefix(old.raw) {
+                value.vietnamese = old.vietnamese
+            }
             rows[i] = value
         } else if rows.last.map({ $0.id < line.id }) ?? true {
             rows.append(line)
